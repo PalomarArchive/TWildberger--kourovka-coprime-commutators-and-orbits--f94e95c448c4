@@ -1,0 +1,143 @@
+version: v0.4
+project:
+  name: 'The Kourovka Notebook: Coprime-Order Commutators in Alternating Groups (18.117) and Non-Transitive Aut(F_2)-Orbits on A_5 Quotients (21.81)'
+  description: >-
+    Unconditional Lean 4.36.0 stock-Mathlib formalization of two finite-group and free-group
+    quotient theorems from The Kourovka Notebook, matching google-deepmind/formal-conjectures
+    (commit e67fd72ee1f47cc0f1056536be90f642ba124d55) character for character over 100% stock
+    Mathlib types (alternatingGroup, FreeGroup, MulAut, orderOf, Nat.Coprime): (1) Shumyatsky's
+    Theorem (Kourovka 18.117 alternating variant, Shumyatsky 2015, Theorem 3.1), proving that for
+    every n >= 5, every element g in alternatingGroup (Fin n) is a commutator [x, y] of two
+    elements x, y in A_n with Nat.Coprime (orderOf x) (orderOf y); the proof in
+    Kourovka18117Proofs.lean witnesses this coprimality conclusion by constructing auxiliary factors
+    x of odd order and y of order dividing 4 via block-wise cycle-support decomposition into odd
+    cycles, paired even cycles of lengths >= 4, paired transpositions, residual
+    4-cycle-times-transposition 6-blocks, and 5-point exceptions for a single 3-cycle or double
+    transposition; and (2) the Neumann-Neumann rank-2 counterexample for
+    Kourovka 21.81 (kourovka_21_81.variants.rank_two; Neumann-Neumann 1951, Chen-Lubotzky-Tiep
+    2023), exhibiting two normal subgroups N_1, N_2 of FreeGroup (Fin 2) with quotient A_5 on
+    which no automorphism phi in MulAut (FreeGroup (Fin 2)) satisfies N_1.map phi = N_2, proved
+    from scratch via a complete formalization of Nielsen's rank-2 commutator-conjugacy theorem on
+    FreeGroup (Fin 2) separating commutator order 3 from commutator order 5.
+  authors:
+  - Tyler Wildberger
+  license: Apache-2.0
+  responsible_maintainers:
+  - Tyler Wildberger
+classification:
+  arxiv:
+  - math.GR
+  msc2020:
+  - '20D06'
+  - '20E05'
+  - '20F12'
+  - '20B30'
+  - '68V20'
+sources:
+- title: 'Unsolved Problems in Group Theory. The Kourovka Notebook'
+  authors:
+  - Evgeny I. Khukhro
+  - Victor D. Mazurov
+  type: paper
+  relationship: formalizes
+  id: https://arxiv.org/abs/1401.0300v51
+  location: 'Problem 18.117 (P. Shumyatsky) and Problem 21.81 (A. Lubotzky)'
+  note: >-
+    Records Shumyatsky's Question 18.117 on coprime-order commutators in finite simple groups and
+    Lubotzky's Question 21.81 on Aut(F_n)-transitivity on normal subgroups with finite simple
+    quotient for n >= 3 vs non-transitivity for n = 2.
+- title: 'Commutators of elements of coprime orders in finite groups'
+  authors:
+  - Pavel Shumyatsky
+  type: paper
+  relationship: formalizes
+  id: https://doi.org/10.1515/forum-2012-0127
+  location: 'Theorem 3.1 (Forum Mathematicum, vol. 27, no. 1, 2015, pp. 575-583)'
+  note: >-
+    Proves that every element of the alternating group A_n (n >= 5) is a commutator [x, y] of two
+    elements x, y in A_n where x has odd order and y has order dividing 4.
+- title: 'Zwei Klassen charakteristischer Untergruppen und ihre Faktorgruppen'
+  authors:
+  - Bernhard H. Neumann
+  - Hanna Neumann
+  type: paper
+  relationship: formalizes
+  id: https://doi.org/10.1002/mana.19500040111
+  location: 'Mathematische Nachrichten, vol. 4, 1951, pp. 106-125'
+  note: >-
+    Establishes that Aut(F_2) acts with two distinct orbits on the 19 normal subgroups of F_2 with
+    quotient isomorphic to A_5.
+- title: 'Finite simple characteristic quotients of the free group of rank 2'
+  authors:
+  - William Y. Chen
+  - Alexander Lubotzky
+  - Pham Huu Tiep
+  type: paper
+  relationship: formalizes
+  id: https://arxiv.org/abs/2308.14302
+  location: 'Introduction, rank-2 A_5 orbit structure'
+  note: >-
+    Recalls the two Aut(F_2)-orbits on N_2(A_5) (9 vs 10 kernels, distinguished by the trace/order
+    invariant of the generator commutator) motivating Kourovka Problem 21.81.
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/tree/e67fd72ee1f47cc0f1056536be90f642ba124d55
+  relationship: aligns_with
+  note: >-
+    Aligns character-for-character with FormalConjectures/Kourovka/18_117.lean and
+    FormalConjectures/Kourovka/21_81.lean at google-deepmind/formal-conjectures commit
+    e67fd72ee1f47cc0f1056536be90f642ba124d55 over stock Mathlib v4.36.0.
+status:
+  scope: >-
+    Complete unconditional Lean 4.36.0 proofs of
+    Kourovka.«18.117».kourovka_18_117.variants.alternating and
+    Kourovka.«21.81».kourovka_21_81.variants.rank_two over stock Mathlib v4.36.0 (0 placeholders,
+    0 custom axioms, 0 native_decide).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Carbon
+    framework: Google Antigravity
+    tool_setup: >-
+      Lean 4.36.0 stock-Mathlib formalization verified via compile-time Audit.lean axiom and
+      declaration-skeleton parity check, Challenge/Solution constant AST parity verifier, and
+      external leanchecker --fresh Solution replay.
+fidelity:
+  divergences: []
+review:
+  status: >-
+    Reviewed for character-for-character helper definition and theorem-signature parity with
+    google-deepmind/formal-conjectures commit e67fd72ee1f47cc0f1056536be90f642ba124d55,
+    100% stock-Mathlib type usage, zero native_decide usage, and standard axiom footprint
+    [propext, Classical.choice, Quot.sound].
+  reviewers:
+  - Tyler Wildberger
+alignment:
+  namespace: Kourovka
+  statements:
+  - source: 'Shumyatsky (2015, Theorem 3.1) / Kourovka Notebook 18.117 alternating group variant'
+    lean: 'Kourovka.«18.117».kourovka_18_117.variants.alternating'
+    module: Solution
+    status: proved
+    note: >-
+      Proves that for all n >= 5 and every g in alternatingGroup (Fin n), there exist x, y in
+      alternatingGroup (Fin n) with g = [x, y] and Nat.Coprime (orderOf x) (orderOf y). The proof
+      in Kourovka18117Proofs.lean constructs disjoint-support witnesses with Odd (orderOf x) and
+      orderOf y | 4 across all cycle decompositions of even permutations for n >= 5.
+  - source: 'Neumann-Neumann (1951) and Chen-Lubotzky-Tiep (2023) / Kourovka Notebook 21.81 rank-2 non-transitivity'
+    lean: 'Kourovka.«21.81».kourovka_21_81.variants.rank_two'
+    module: Solution
+    status: proved
+    note: >-
+      Proves existence of N_1, N_2 in NormalSubgroupsWithQuotient 2 (alternatingGroup (Fin 5)) such
+      that N_1.map phi.toMonoidHom != N_2 for every phi in MulAut (FreeGroup (Fin 2)). The proof in
+      Kourovka2181Proofs.lean constructs two explicit epimorphisms F_2 -> A_5 with generator
+      commutator orders 3 and 5 and proves Nielsen's rank-2 commutator-conjugacy theorem on
+      FreeGroup (Fin 2) from scratch via reduced-word cancellation and norm-minimality.
+acknowledgements: Mathlib, Lean 4, The Formal Conjectures Authors, Pavel Shumyatsky, Bernhard H. Neumann, Hanna Neumann, William Y. Chen, Alexander Lubotzky, and Pham Huu Tiep.

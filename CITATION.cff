@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4 formalization, please cite it as below."
+title: "The Kourovka Notebook: Coprime-Order Commutators in Alternating Groups (18.117) and Non-Transitive Aut(F_2)-Orbits on A_5 Quotients (21.81) in Lean 4.36.0"
+version: 0.1.0
+date-released: 2026-12-22
+license: Apache-2.0
+authors:
+  - family-names: Wildberger
+    given-names: Tyler
+    orcid: "https://orcid.org/0009-0004-8896-0539"
+keywords:
+  - Lean 4
+  - Mathlib
+  - Kourovka Notebook
+  - alternating groups
+  - coprime commutators
+  - free group automorphisms
+  - Nielsen transformations
+  - finite simple quotients

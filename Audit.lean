@@ -12,8 +12,8 @@ public meta import Lean.Util.CollectAxioms
 
 Verifies at elaboration time that:
 1. Both public theorems in `Solution.lean`
-   (`Kourovka.«18.117».kourovka_18_117.variants.alternating` and
-   `Kourovka.«21.81».kourovka_21_81.variants.rank_two`) depend strictly on standard Lean axioms
+   (`Kourovka.Problem18_117.kourovka_18_117.variants.alternating` and
+   `Kourovka.Problem21_81.kourovka_21_81.variants.rank_two`) depend strictly on standard Lean axioms
    inside `{propext, Classical.choice, Quot.sound}` (`0` custom or unpermitted axioms).
 2. Every declaration segment in `Challenge.lean` from `@[expose] public section` through the end of
    the file appears byte-for-byte verbatim and in exact order inside `Solution.lean`.
@@ -25,8 +25,8 @@ open Lean Elab Command
 
 run_cmd do
   let targets : List Name := [
-    ``Kourovka.«18.117».kourovka_18_117.variants.alternating,
-    ``Kourovka.«21.81».kourovka_21_81.variants.rank_two
+    ``Kourovka.Problem18_117.kourovka_18_117.variants.alternating,
+    ``Kourovka.Problem21_81.kourovka_21_81.variants.rank_two
   ]
   let allowed : List Name := [``propext, ``Classical.choice, ``Quot.sound]
   for thm in targets do
@@ -66,7 +66,7 @@ run_cmd do
   | _, _ =>
     throwError "Expected single `@[expose] public section` block in Challenge.lean and Solution.lean"
 
-#check Kourovka.«18.117».kourovka_18_117.variants.alternating
-#check Kourovka.«21.81».kourovka_21_81.variants.rank_two
-#print axioms Kourovka.«18.117».kourovka_18_117.variants.alternating
-#print axioms Kourovka.«21.81».kourovka_21_81.variants.rank_two
+#check Kourovka.Problem18_117.kourovka_18_117.variants.alternating
+#check Kourovka.Problem21_81.kourovka_21_81.variants.rank_two
+#print axioms Kourovka.Problem18_117.kourovka_18_117.variants.alternating
+#print axioms Kourovka.Problem21_81.kourovka_21_81.variants.rank_two

@@ -4,9 +4,9 @@ Unconditional **Lean `v4.36.0`** formalization over 100% stock `Mathlib` (`fc4f5
 
 ## Verified Public Theorems (`comparator.json`)
 
-1. **`Kourovka.«18.117».kourovka_18_117.variants.alternating`** (Shumyatsky 2015, Theorem 3.1):
-   Proves that for every $n \ge 5$ and every $g \in A_n$ (`alternatingGroup (Fin n)`), there exist $x, y \in A_n$ such that $g = ⁅x, y⁆$ and $\gcd(\mathrm{ord}(x), \mathrm{ord}(y)) = 1$. The proof establishes Shumyatsky's stronger structural theorem that $x \in A_n$ can always be chosen of **odd order** and $y \in A_n$ of **order dividing $4$**.
-2. **`Kourovka.«21.81».kourovka_21_81.variants.rank_two`** (Neumann–Neumann 1951; Chen–Lubotzky–Tiep 2023):
+1. **`Kourovka.Problem18_117.kourovka_18_117.variants.alternating`** (Shumyatsky 2015, Theorem 3.1; upstream `Kourovka.«18.117»`):
+   Proves that for every $n \ge 5$ and every $g \in A_n$ (`alternatingGroup (Fin n)`), there exist $x, y \in A_n$ such that $g = ⁅x, y⁆$ and $\gcd(\mathrm{ord}(x), \mathrm{ord}(y)) = 1$. The proof in `Kourovka18117Proofs.lean` witnesses coprimality via auxiliary factors $x \in A_n$ of **odd order** and $y \in A_n$ of **order dividing $4$**.
+2. **`Kourovka.Problem21_81.kourovka_21_81.variants.rank_two`** (Neumann–Neumann 1951; Chen–Lubotzky–Tiep 2023; upstream `Kourovka.«21.81»`):
    Proves that $\mathrm{Aut}(F_2)$ (`MulAut (FreeGroup (Fin 2))`) does not act transitively on $\mathcal{N}_2(A_5)$ (`NormalSubgroupsWithQuotient 2 (alternatingGroup (Fin 5))`): there exist $N_1, N_2 \in \mathcal{N}_2(A_5)$ such that $N_1.\mathrm{map}\ \varphi \ne N_2$ for every $\varphi \in \mathrm{Aut}(F_2)$.
 
 ## Proof Architecture (`Kourovka18117Proofs.lean` & `Kourovka2181Proofs.lean`)

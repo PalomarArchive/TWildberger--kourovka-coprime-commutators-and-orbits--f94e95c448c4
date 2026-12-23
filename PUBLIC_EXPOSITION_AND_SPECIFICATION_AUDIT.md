@@ -55,8 +55,8 @@ A companion exhaustive search across $12$ non-abelian finite simple groups ($A_5
 ## 3. Specification & Multi-Kernel Parity Audit
 
 1. **Verbatim Upstream Definition & Signature Alignment (`Challenge.lean` & `Solution.lean`):**
-   - `Kourovka.«18.117».kourovka_18_117.variants.alternating` matches `FormalConjectures/Kourovka/18_117.lean` at `google-deepmind/formal-conjectures` commit `e67fd72ee1f47cc0f1056536be90f642ba124d55` character-for-character.
-   - `Kourovka.«21.81».NormalSubgroupsWithQuotient` and `Kourovka.«21.81».kourovka_21_81.variants.rank_two` match `FormalConjectures/Kourovka/21_81.lean` at commit `e67fd72ee1f47cc0f1056536be90f642ba124d55` character-for-character.
+   - `Kourovka.Problem18_117.kourovka_18_117.variants.alternating` matches the theorem signature of `Kourovka.«18.117».kourovka_18_117.variants.alternating` in `FormalConjectures/Kourovka/18_117.lean` at `google-deepmind/formal-conjectures` commit `e67fd72ee1f47cc0f1056536be90f642ba124d55` character-for-character (replacing guillemet-escaped dot namespace components with canonical Lean identifiers `Problem18_117` / `Problem21_81` for `leanexport` and `comparator` compatibility).
+   - `Kourovka.Problem21_81.NormalSubgroupsWithQuotient` and `Kourovka.Problem21_81.kourovka_21_81.variants.rank_two` match `FormalConjectures/Kourovka/21_81.lean` at commit `e67fd72ee1f47cc0f1056536be90f642ba124d55` character-for-character.
    - Zero custom `FormalConjecturesForMathlib` types are required: every type in `Challenge.lean` (`alternatingGroup`, `FreeGroup`, `Subgroup`, `MulAut`, `orderOf`, `Nat.Coprime`, `⁅x, y⁆`) is 100% stock Mathlib `v4.36.0`.
 2. **Zero Constant-AST Mismatch & Axiom Hygiene (`Audit.lean` & Parity Replay):**
    - All helper proof modules (`Kourovka18117Proofs`, `Kourovka2181Proofs`) are imported via private `import` inside `Solution.lean`, yielding `mismatches=0` across all exported `Challenge` and `Solution` constants.

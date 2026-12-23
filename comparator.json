@@ -2,8 +2,8 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "Kourovka.«18.117».kourovka_18_117.variants.alternating",
-    "Kourovka.«21.81».kourovka_21_81.variants.rank_two"
+    "Kourovka.Problem18_117.kourovka_18_117.variants.alternating",
+    "Kourovka.Problem21_81.kourovka_21_81.variants.rank_two"
   ],
   "permitted_axioms": [
     "propext",

@@ -83,14 +83,17 @@ related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures/tree/e67fd72ee1f47cc0f1056536be90f642ba124d55
   relationship: aligns_with
   note: >-
-    Aligns character-for-character with FormalConjectures/Kourovka/18_117.lean and
-    FormalConjectures/Kourovka/21_81.lean at google-deepmind/formal-conjectures commit
-    e67fd72ee1f47cc0f1056536be90f642ba124d55 over stock Mathlib v4.36.0.
+    Aligns character-for-character in theorem types and NormalSubgroupsWithQuotient definition with
+    FormalConjectures/Kourovka/18_117.lean and FormalConjectures/Kourovka/21_81.lean at
+    google-deepmind/formal-conjectures commit e67fd72ee1f47cc0f1056536be90f642ba124d55 over stock
+    Mathlib v4.36.0 (replacing the guillemet-escaped dot namespace components Kourovka.«18.117» and
+    Kourovka.«21.81» with canonical Lean identifier components Kourovka.Problem18_117 and
+    Kourovka.Problem21_81 for leanexport and comparator compatibility).
 status:
   scope: >-
     Complete unconditional Lean 4.36.0 proofs of
-    Kourovka.«18.117».kourovka_18_117.variants.alternating and
-    Kourovka.«21.81».kourovka_21_81.variants.rank_two over stock Mathlib v4.36.0 (0 placeholders,
+    Kourovka.Problem18_117.kourovka_18_117.variants.alternating and
+    Kourovka.Problem21_81.kourovka_21_81.variants.rank_two over stock Mathlib v4.36.0 (0 placeholders,
     0 custom axioms, 0 native_decide).
   sorry_count: 0
   sorry_in_definitions: 0
@@ -122,7 +125,7 @@ alignment:
   namespace: Kourovka
   statements:
   - source: 'Shumyatsky (2015, Theorem 3.1) / Kourovka Notebook 18.117 alternating group variant'
-    lean: 'Kourovka.«18.117».kourovka_18_117.variants.alternating'
+    lean: Kourovka.Problem18_117.kourovka_18_117.variants.alternating
     module: Solution
     status: proved
     note: >-
@@ -131,7 +134,7 @@ alignment:
       in Kourovka18117Proofs.lean constructs disjoint-support witnesses with Odd (orderOf x) and
       orderOf y | 4 across all cycle decompositions of even permutations for n >= 5.
   - source: 'Neumann-Neumann (1951) and Chen-Lubotzky-Tiep (2023) / Kourovka Notebook 21.81 rank-2 non-transitivity'
-    lean: 'Kourovka.«21.81».kourovka_21_81.variants.rank_two'
+    lean: Kourovka.Problem21_81.kourovka_21_81.variants.rank_two
     module: Solution
     status: proved
     note: >-

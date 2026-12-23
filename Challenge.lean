@@ -21,18 +21,20 @@ public import Mathlib.GroupTheory.SpecificGroups.Alternating
 - [CLT23] W. Y. Chen, A. Lubotzky and Pham Huu Tiep, *Finite simple characteristic quotients of
   the free group of rank 2*, [arXiv:2308.14302](https://arxiv.org/abs/2308.14302).
 
-States `Kourovka.«18.117».kourovka_18_117.variants.alternating` and
-`Kourovka.«21.81».kourovka_21_81.variants.rank_two` (along with the upstream helper definition
-`Kourovka.«21.81».NormalSubgroupsWithQuotient`) verbatim over stock Mathlib `v4.36.0`, aligned
-character-for-character with `google-deepmind/formal-conjectures` commit
-`e67fd72ee1f47cc0f1056536be90f642ba124d55`.
+States `Kourovka.Problem18_117.kourovka_18_117.variants.alternating` and
+`Kourovka.Problem21_81.kourovka_21_81.variants.rank_two` (along with the upstream helper definition
+`Kourovka.Problem21_81.NormalSubgroupsWithQuotient`) verbatim over stock Mathlib `v4.36.0`, aligned
+character-for-character in theorem types and definitions with `FormalConjectures/Kourovka/{18_117,21_81}.lean`
+at `google-deepmind/formal-conjectures` commit `e67fd72ee1f47cc0f1056536be90f642ba124d55` (using
+canonical Lean identifier namespace components `Problem18_117` / `Problem21_81` in place of
+guillemet-escaped `«18.117»` / `«21.81»` for `leanexport` / `comparator` compatibility).
 -/
 
 @[expose] public section
 
 open scoped commutatorElement
 
-namespace Kourovka.«18.117»
+namespace Kourovka.Problem18_117
 
 /--
 Every element of the alternating group $A_n$ with $n \ge 5$ is a commutator of two elements of
@@ -44,9 +46,9 @@ theorem kourovka_18_117.variants.alternating (n : ℕ) (hn : 5 ≤ n) :
       g = ⁅x, y⁆ ∧ Nat.Coprime (orderOf x) (orderOf y) := by
   sorry
 
-end Kourovka.«18.117»
+end Kourovka.Problem18_117
 
-namespace Kourovka.«21.81»
+namespace Kourovka.Problem21_81
 
 /--
 The set $\mathcal{N}_n(\Gamma)$ of normal subgroups $N$ of the free group $F_n$ of rank $n$
@@ -69,4 +71,4 @@ theorem kourovka_21_81.variants.rank_two :
         ∀ φ : MulAut (FreeGroup (Fin 2)), N₁.map φ.toMonoidHom ≠ N₂ := by
   sorry
 
-end Kourovka.«21.81»
+end Kourovka.Problem21_81

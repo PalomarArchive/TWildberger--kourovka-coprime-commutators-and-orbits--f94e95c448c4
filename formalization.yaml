@@ -8,17 +8,20 @@ project:
     Mathlib types (alternatingGroup, FreeGroup, MulAut, orderOf, Nat.Coprime): (1) Shumyatsky's
     Theorem (Kourovka 18.117 alternating variant, Shumyatsky 2015, Theorem 3.1), proving that for
     every n >= 5, every element g in alternatingGroup (Fin n) is a commutator [x, y] of two
-    elements x, y in A_n with Nat.Coprime (orderOf x) (orderOf y); the proof in
-    Kourovka18117Proofs.lean witnesses this coprimality conclusion by constructing auxiliary factors
-    x of odd order and y of order dividing 4 via block-wise cycle-support decomposition into odd
-    cycles, paired even cycles of lengths >= 4, paired transpositions, residual
-    4-cycle-times-transposition 6-blocks, and 5-point exceptions for a single 3-cycle or double
-    transposition; and (2) the Neumann-Neumann rank-2 counterexample for
-    Kourovka 21.81 (kourovka_21_81.variants.rank_two; Neumann-Neumann 1951, Chen-Lubotzky-Tiep
-    2023), exhibiting two normal subgroups N_1, N_2 of FreeGroup (Fin 2) with quotient A_5 on
-    which no automorphism phi in MulAut (FreeGroup (Fin 2)) satisfies N_1.map phi = N_2, proved
-    from scratch via a complete formalization of Nielsen's rank-2 commutator-conjugacy theorem on
-    FreeGroup (Fin 2) separating commutator order 3 from commutator order 5.
+    elements x, y in A_n with Nat.Coprime (orderOf x) (orderOf y); in Kourovka18117Proofs.lean,
+    realize_cycleType first assembles disjoint local blocks on Fin n (odd cycles, paired
+    transpositions with an even 4-point reflection factor y, paired even cycles of sum >= 6, an
+    optional 2-point padding swap when >= 2 fixed points remain, and finite-checked base witnesses
+    block322 on Fin 7 and block333 on Fin 9 when an odd number of 3-cycles leaves a sign correction
+    with <= 1 fixed point and no sign-flexible block) to obtain x_0 of odd exponent and y_0 of
+    exponent dividing 4 with sign(y_0) = 1 and [x_0, y_0].cycleType = g.1.cycleType, and then
+    conjugates both x_0 and y_0 via Perm.isConj_of_cycleType_eq to recover g itself; and (2) the
+    Neumann-Neumann rank-2 counterexample for Kourovka 21.81 (kourovka_21_81.variants.rank_two;
+    Neumann-Neumann 1951), exhibiting two normal subgroups N_1, N_2 of FreeGroup (Fin 2) with
+    quotient A_5 (certified surjective via decide on 60 explicit distinct word images in A_5
+    combined with Fintype.card A_5 = 60) on which no automorphism phi in MulAut (FreeGroup (Fin 2))
+    satisfies N_1.map phi = N_2, proved via Nielsen's rank-2 commutator-conjugacy theorem on
+    FreeGroup (Fin 2) separating generator commutator order 3 from commutator order 5.
   authors:
   - Tyler Wildberger
   license: Apache-2.0
@@ -73,12 +76,12 @@ sources:
   - Alexander Lubotzky
   - Pham Huu Tiep
   type: paper
-  relationship: formalizes
+  relationship: background
   id: https://arxiv.org/abs/2308.14302
   location: 'Introduction, rank-2 A_5 orbit structure'
   note: >-
-    Recalls the two Aut(F_2)-orbits on N_2(A_5) (9 vs 10 kernels, distinguished by the trace/order
-    invariant of the generator commutator) motivating Kourovka Problem 21.81.
+    Background reference recalling the Neumanns' two Aut(F_2)-orbits on N_2(A_5) (9 vs 10 kernels,
+    distinguished by the order of the generator commutator) and motivating Kourovka Problem 21.81.
 related_formalizations:
 - id: https://github.com/google-deepmind/formal-conjectures/tree/e67fd72ee1f47cc0f1056536be90f642ba124d55
   relationship: aligns_with
@@ -130,17 +133,24 @@ alignment:
     status: proved
     note: >-
       Proves that for all n >= 5 and every g in alternatingGroup (Fin n), there exist x, y in
-      alternatingGroup (Fin n) with g = [x, y] and Nat.Coprime (orderOf x) (orderOf y). The proof
-      in Kourovka18117Proofs.lean constructs disjoint-support witnesses with Odd (orderOf x) and
-      orderOf y | 4 across all cycle decompositions of even permutations for n >= 5.
-  - source: 'Neumann-Neumann (1951) and Chen-Lubotzky-Tiep (2023) / Kourovka Notebook 21.81 rank-2 non-transitivity'
+      alternatingGroup (Fin n) with g = [x, y] and Nat.Coprime (orderOf x) (orderOf y). In
+      Kourovka18117Proofs.lean, realize_cycleType assembles disjoint local blocks on Fin n with
+      x_0 of odd exponent, y_0^4 = 1, Perm.sign y_0 = 1, and [x_0, y_0].cycleType = g.1.cycleType
+      (using block322 and block333 when an odd number of 3-cycles leaves a sign correction with
+      <= 1 fixed point and no sign-flexible block), and then conjugates (x_0, y_0) via
+      Perm.isConj_of_cycleType_eq to recover g.
+  - source: 'Neumann-Neumann (1951) / Kourovka Notebook 21.81 rank-2 non-transitivity'
     lean: Kourovka.Problem21_81.kourovka_21_81.variants.rank_two
     module: Solution
     status: proved
     note: >-
       Proves existence of N_1, N_2 in NormalSubgroupsWithQuotient 2 (alternatingGroup (Fin 5)) such
-      that N_1.map phi.toMonoidHom != N_2 for every phi in MulAut (FreeGroup (Fin 2)). The proof in
-      Kourovka2181Proofs.lean constructs two explicit epimorphisms F_2 -> A_5 with generator
-      commutator orders 3 and 5 and proves Nielsen's rank-2 commutator-conjugacy theorem on
-      FreeGroup (Fin 2) from scratch via reduced-word cancellation and norm-minimality.
+      that N_1.map phi.toMonoidHom != N_2 for every phi in MulAut (FreeGroup (Fin 2)). In
+      Kourovka2181Proofs.lean, f1Hom and f2Hom are certified surjective onto A_5 by using decide to
+      verify 60 pairwise-distinct reduced-word images for each map and comparing against
+      Fintype.card A_5 = 60, and their kernels are separated across Aut(F_2) by proving Nielsen's
+      rank-2 commutator-conjugacy theorem on FreeGroup (Fin 2) (cyclic reduction of the shorter
+      minimal-pair generator, separate cyclic vs non-cyclic branches for the longer generator with
+      non-strict one-sided <= |u|/2 and strict two-sided < |u| cancellation bounds, and a 3 > 2
+      norm-1 letter pigeonhole) to separate commutator order 3 from commutator order 5.
 acknowledgements: Mathlib, Lean 4, The Formal Conjectures Authors, Pavel Shumyatsky, Bernhard H. Neumann, Hanna Neumann, William Y. Chen, Alexander Lubotzky, and Pham Huu Tiep.
